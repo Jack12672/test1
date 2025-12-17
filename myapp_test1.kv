@@ -1,0 +1,33 @@
+<MyView>:
+    label1: label
+    answer: answer
+
+    BoxLayout:
+        orientation: "vertical"
+        Image:
+            source: "image1.jpg"
+            allow_stretch: True
+            keep_ratio: True
+            size_hint: None, None
+            width: self.parent.width
+            height: self.parent.width / (self.image_ratio if hasattr(self, 'image_ratio') else 1)
+        BoxLayout:
+            orientation: "vertical"
+            padding: 100, 100, 100, 100
+            Label:
+                id: label
+                text: "My app"
+                font_size: 60
+            TextInput:
+                id: answer
+                padding: 30, 30, 30, 30
+                size_hint: 1, 0.5
+                font_size: 30
+                input_type: "text"
+                multiline: False   
+            Button:
+                text: "OK"
+                size_hint: 1, 0.5
+                bold: True
+                background_color: (0.87, 0.04, 0.04, 1)  # rouge vif
+                on_press: root.check_result()
